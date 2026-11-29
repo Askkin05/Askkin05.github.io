@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta name="description" content="Szymon Maciążek's digital business card.">
+    <title>Szymon Maciążek — Digital business card</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #17211d;
+        background: #f5f4f0;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 280px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(100%, 520px);
+        padding: clamp(32px, 8vw, 64px);
+        border: 1px solid #e3e1da;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 24px 70px rgb(23 33 29 / 7%);
+      }
+
+      .eyebrow {
+        margin: 0 0 16px;
+        color: #64746b;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 8vw, 3.25rem);
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+      }
+
+      .intro {
+        margin: 16px 0 32px;
+        color: #64746b;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      nav a {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 18px;
+        border: 1px solid #d9ded9;
+        border-radius: 8px;
+        color: #17211d;
+        font-size: 0.9375rem;
+        font-weight: 650;
+        text-decoration: none;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      nav a:hover {
+        border-color: #9caf9f;
+        background: #f5f7f4;
+      }
+
+      nav a:focus-visible {
+        outline: 3px solid #63816b;
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        nav a {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Digital business card</p>
+      <h1>Szymon Maciążek</h1>
+      <p class="intro">Find me on GitHub and LinkedIn.</p>
+      <nav aria-label="Profile links">
+        <a href="https://github.com/Askkin05" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/szymon-maci%C4%85%C5%BCek-65b404427/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </main>
+  </body>
+</html>
