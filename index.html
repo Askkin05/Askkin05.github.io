@@ -184,6 +184,7 @@
         temporaryInput.style.left = '-9999px';
         temporaryInput.style.opacity = '0';
         document.body.appendChild(temporaryInput);
+        temporaryInput.focus();
         temporaryInput.select();
         temporaryInput.setSelectionRange(0, temporaryInput.value.length);
 
@@ -205,13 +206,13 @@
         window.clearTimeout(feedbackTimer);
 
         try {
-          await navigator.clipboard.writeText(email);
+          copyEmailWithFallback();
           feedback.textContent = 'Copied!';
-        } catch (clipboardError) {
+        } catch (fallbackError) {
           try {
-            copyEmailWithFallback();
+            await navigator.clipboard.writeText(email);
             feedback.textContent = 'Copied!';
-          } catch (fallbackError) {
+          } catch (clipboardError) {
             feedback.textContent = 'Could not copy email. Please try again.';
             console.error('Unable to copy the email address to the clipboard.', {
               clipboardError,
