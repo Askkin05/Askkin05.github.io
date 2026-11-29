@@ -202,7 +202,7 @@
       }
 
       copyButton.addEventListener('click', async () => {
-        copyButton.disabled = true;
+        window.focus();
         window.clearTimeout(feedbackTimer);
 
         try {
@@ -224,7 +224,6 @@
         feedbackTimer = window.setTimeout(() => {
           feedback.textContent = '';
         }, 2000);
-        copyButton.disabled = false;
       });
     </script>
   </body>
