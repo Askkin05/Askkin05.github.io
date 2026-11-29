@@ -132,6 +132,22 @@
         font-size: 0.875rem;
       }
 
+      .email-fallback {
+        width: 100%;
+        margin-top: 12px;
+        padding: 12px;
+        border: 1px solid #38504c;
+        border-radius: 9px;
+        color: #e8f1ef;
+        background: #081215;
+        font: inherit;
+      }
+
+      .email-fallback:focus-visible {
+        outline: 3px solid #8ce2b3;
+        outline-offset: 3px;
+      }
+
       @media (max-width: 380px) {
         main {
           padding-inline: 14px;
@@ -167,21 +183,25 @@
         <button class="copy-button" type="button" data-copy-email>Copy Email</button>
       </nav>
       <p class="feedback" id="copy-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+      <input class="email-fallback" id="email-fallback" type="text" value="szymon.maciazek19@gmail.com" readonly hidden aria-label="Email address to copy">
     </main>
     <script>
       const email = 'szymon.maciazek19@gmail.com';
       const copyButton = document.querySelector('[data-copy-email]');
       const feedback = document.querySelector('#copy-feedback');
+      const emailFallback = document.querySelector('#email-fallback');
       let feedbackTimer;
 
       function copyEmailWithFallback() {
         const temporaryInput = document.createElement('textarea');
         temporaryInput.value = email;
         temporaryInput.setAttribute('readonly', '');
-        temporaryInput.setAttribute('aria-hidden', 'true');
+        temporaryInput.tabIndex = -1;
         temporaryInput.style.position = 'fixed';
         temporaryInput.style.top = '0';
-        temporaryInput.style.left = '-9999px';
+        temporaryInput.style.left = '0';
+        temporaryInput.style.width = '1px';
+        temporaryInput.style.height = '1px';
         temporaryInput.style.opacity = '0';
         document.body.appendChild(temporaryInput);
         temporaryInput.focus();
@@ -204,6 +224,7 @@
       copyButton.addEventListener('click', async () => {
         window.focus();
         window.clearTimeout(feedbackTimer);
+        emailFallback.hidden = true;
 
         try {
           copyEmailWithFallback();
@@ -213,7 +234,10 @@
             await navigator.clipboard.writeText(email);
             feedback.textContent = 'Copied!';
           } catch (clipboardError) {
-            feedback.textContent = 'Could not copy email. Please try again.';
+            emailFallback.hidden = false;
+            emailFallback.focus();
+            emailFallback.select();
+            feedback.textContent = 'Clipboard blocked. The email is selected below; copy it manually.';
             console.error('Unable to copy the email address to the clipboard.', {
               clipboardError,
               fallbackError
